@@ -939,13 +939,32 @@ function phSvg(g,plan){
 function phBoxes(g,plan){const W=1200,SH=170,H=plan.length*SH+30,sc=1140/g.w,B=[];
   plan.forEach((row,si)=>{const base=20+(si+1)*SH-14;let x=30;row.forEach(it=>{let hsh=0;for(const c of it.n)hsh=(hsh*31+c.charCodeAt(0))>>>0;const bh=82+hsh%55,w=it.w*it.f*sc;B.push({l:x/W*100,t:(base-bh)/H*100,w:w/W*100,h:bh/H*100,n:it.n,f:it.f,conf:it.conf,chk:it.chk});x+=w;});});return {B,ratio:W/H};}
 const PW={doliprane:7,dafalgan:7,fervex:8,vicks:6,rennie:8,gaviscon:7,citrate:8,imodium:7,ibuprofène:7,maxilase:6,spedifen:7,smecta:9,optifibre:8,dulcolax:6,advil:6,bronchokod:6,efferalgan:9,suppositoires:9,clarix:9,eau:6,avène:5,effaclar:6,tolériane:5,hydraphase:6,cerave:7,lipikar:8,pure:4,hyalu:4,substiane:5,mela:5,cicaplast:5,nutritic:5,déodorant:4,kerium:6,nurofen:7,panadol:7,ostelin:6,little:6,dimetapp:6,dymadon:6};
-const PHOTOS=[];
+const PHOTOS=[
+ {id:'otc',src:'photos/rayon-otc.webp',W:1200,H:680,titre:'Douleur, rhume et digestion',rows:[
+  [['Doliprane Caps 1000',50,330,45,120,'g'],['Vicks Pectoral',330,460,50,120,'m'],['Vicks Expectorant',460,595,50,120,'m'],['Dafalgan 1 g',615,870,25,120,'g'],['Rennie',895,1195,45,120,'m']],
+  [['Doliprane Tabs 1000',55,325,185,258,'g'],['Fervex',335,595,140,258,'g'],['Dafalgan 1 g',610,870,165,260,'g'],['Citrate de bétaïne Upsa',870,1030,145,260,'m'],['Gaviscon',1030,1195,185,262,'m']],
+  [['Doliprane Tabs 500',75,325,320,390,'g'],['Fervex sans sucre',340,505,300,392,'g'],['Clarix état grippal',505,585,315,392,'l',68],['Dafalgan 500',612,865,290,392,'g'],['Imodium lingual',875,1195,305,392,'m']],
+  [['Ibuprofène 400',85,335,440,517,'m'],['Maxilase',340,580,440,517,'m'],['Spedifen',620,860,440,518,'l',71],['Smecta',875,1020,415,515,'m'],['OptiFibre',1020,1080,455,515,'l',64],['Dulcolax',1080,1195,455,515,'l']],
+  [['Advil Caps',5,80,550,640,'g'],['Doliprane Liquiz',130,305,545,640,'g'],['Bronchokod',345,585,540,640,'m'],['Efferalgan Med',605,860,540,640,'g'],['Suppositoires glycérine',865,1195,540,640,'l']]]},
+ {id:'dermo',src:'photos/rayon-dermo.jpg',W:1151,H:2000,titre:'Dermo-cosmétique',rows:[
+  [['Avène Tolérance',110,230,100,280,'m'],['Eau micellaire La Roche-Posay',240,650,100,280,'g'],['Effaclar lotion',660,850,110,280,'m'],['CeraVe huile lavante',935,1005,110,280,'m']],
+  [['Avène Antirougeurs',0,120,420,560,'m'],['Tolériane',125,520,420,560,'g'],['Hydraphase',690,910,395,560,'m'],['CeraVe SA',920,1150,385,560,'g']],
+  [['Avène Dermabsolu',0,150,695,840,'l',72],['Effaclar Duo+',150,660,690,840,'g'],['Effaclar H',660,800,650,840,'m'],['CeraVe gel moussant',805,1140,680,840,'g']],
+  [['Avène Cleanance',0,110,940,1100,'m'],['Effaclar gel recharge',150,270,920,1100,'l',69],['Effaclar gel moussant',270,890,900,1100,'g'],['Lipikar lait',980,1151,910,1100,'m']],
+  [['Avène Hydrance',0,100,1225,1360,'l'],['Pure Retinol sérum',100,260,1200,1360,'m',74],['Hyalu B5',310,460,1195,1360,'m'],['Pure Vitamin C',465,570,1190,1360,'m'],['Substiane',575,750,1210,1360,'l'],['Mela B3',750,900,1210,1360,'l',66],['Lipikar huile lavante',900,1150,1160,1360,'g']],
+  [['Cicaplast Baume B5',130,500,1410,1570,'g'],['Cicaplast lavant',580,700,1410,1570,'m'],['Nutritic',700,860,1430,1570,'l'],['Lipikar Syndet',870,1100,1400,1570,'m']],
+  [['Avène solaire enfant',10,140,1610,1860,'m'],['Lipikar baume',170,480,1640,1860,'g'],['Déodorant 48h',500,680,1630,1860,'m'],['Eau thermale',690,960,1630,1860,'g'],['Kerium',980,1151,1680,1860,'l',70]]]},
+ {id:'enfant',src:'photos/rayon-enfant.webp',W:640,H:475,titre:'Enfant : fièvre et toux',rows:[
+  [['Nurofen enfant',0,140,20,100,'g'],['Panadol enfant',240,370,25,100,'g'],['Panadol 5-12 ans',385,500,25,100,'g'],['Ostelin vitamine D',500,640,30,100,'m',73]],
+  [['Nurofen enfant',0,110,125,205,'g'],['Panadol 5-12 ans',250,420,120,195,'g'],['Little Coughs',500,640,130,205,'m']],
+  [['Advil enfant',130,245,240,300,'g'],['Panadol sirop',245,310,240,300,'m'],['Panadol comprimés',430,640,250,305,'m',75]],
+  [['Dimetapp',0,215,315,385,'m'],['Dymadon',215,420,320,385,'m'],['Little Eyes',420,560,320,385,'l',67]]]}];
 const pwOf=n=>PW[n.split(' ')[0].toLowerCase()]||6;
 function photoPanel(g){
   const X=state.ph2;if(!X)return '';
   if(X.step==='pick')return `<div class="phpanel"><div class="phhead"><b><i data-lucide="camera"></i>Remplir depuis une photo</b><button class="btn ghost" data-phx>Annuler</button></div>
     <p class="sub">Photographiez la gondole de face, une étagère entière dans le cadre. Les produits sont reconnus puis rapprochés du stock de la pharmacie.</p>
-    <div class="phthumbs" ${PHOTOS.length?"":"hidden"}>${PHOTOS.map(d=>`<button class="phthumb" data-phreal="${d.id}"><img src="${d.src}" alt=""><span>${d.titre}</span></button>`).join('')}</div>
+    <div class="phthumbs">${PHOTOS.map(d=>`<button class="phthumb" data-phreal="${d.id}"><img src="${d.src}" alt=""><span>${d.titre}</span></button>`).join('')}</div>
     <div class="phpick"><button class="phopt" data-phsample><i data-lucide="image"></i><b>Photo dessinée</b><span>Générée pour ce rayon</span></button>
     <label class="phopt"><i data-lucide="upload"></i><b>Choisir une photo</b><span>Ou la prendre avec le téléphone</span><input type="file" accept="image/*" capture="environment" data-phfile hidden></label></div></div>`;
   const plan=X.plan, B=X.boxes, ratio=X.ratio, n=B.length, nk=B.filter(b=>b.chk).length, faces=B.reduce((a,b)=>a+b.f,0);
@@ -2915,7 +2934,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.np-wrap'))document.
   if(t.dataset.sgit){const S=storeOf('port'),sg=state.sg,g=S.gonds[sg.gi],[si,ii]=t.dataset.sgit.split('|').map(Number),SH=sg.face==='B'?versoOf(g):(rectoOf(g)||g.sh);Object.assign(sg,{si,ii,prod:SH[si].items[ii].n,step:'type'});return render();}
   if(t.dataset.sgvide!==undefined){Object.assign(state.sg,{si:+t.dataset.sgvide,ii:null,prod:null,type:'vide',step:'type'});return render();}
   if(t.dataset.sgtype){state.sg.type=t.dataset.sgtype;return render();}
-  if(t.hasAttribute('data-sgphoto')){{const g0=storeOf('port').gonds[0];state.sg.photo=phSvg(g0,phPlan(g0));}return render();}
+  if(t.hasAttribute('data-sgphoto')){state.sg.photo=PHOTOS[0].src;return render();}
   if(t.hasAttribute('data-sgphx')){state.sg.photo=null;return render();}
   if(t.hasAttribute('data-sgback')){const sg=state.sg;sg.step=sg.step==='type'?'gond':'plan';return render();}
   if(t.hasAttribute('data-sgsend')){const sg=state.sg,L=sigs(),S=storeOf('port'),g=S.gonds[sg.gi];L.push({id:L.length+1,by:'Kévin',type:sg.type,gi:sg.gi,face:sg.face||'A',si:sg.si,ii:sg.ii,prod:sg.prod,photo:sg.photo,note:sg.note,at:'à l\'instant',status:'nouveau'});
